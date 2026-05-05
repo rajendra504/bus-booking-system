@@ -1,0 +1,36 @@
+<div class="seat-layout">
+  <div class="legend">
+    <span class="legend-item"><span class="dot available"></span>Available</span>
+    <span class="legend-item"><span class="dot selected"></span>Selected</span>
+    <span class="legend-item"><span class="dot booked"></span>Booked</span>
+  </div>
+
+  <div class="bus-frame">
+    <div class="column-labels">
+      <span>A</span>
+      <span>B</span>
+      <span class="aisle"></span>
+      <span>C</span>
+      <span>D</span>
+    </div>
+
+    @for (row of rows; track row.row) {
+    <div class="seat-row">
+      <span class="row-number">{{ row.row }}</span>
+      <button class="seat" [class]="getSeatStatus(row.seats[0].id)" (click)="onSeatClick(row.seats[0].id)">
+        {{ row.seats[0].id }}
+      </button>
+      <button class="seat" [class]="getSeatStatus(row.seats[1].id)" (click)="onSeatClick(row.seats[1].id)">
+        {{ row.seats[1].id }}
+      </button>
+      <span class="aisle-gap"></span>
+      <button class="seat" [class]="getSeatStatus(row.seats[2].id)" (click)="onSeatClick(row.seats[2].id)">
+        {{ row.seats[2].id }}
+      </button>
+      <button class="seat" [class]="getSeatStatus(row.seats[3].id)" (click)="onSeatClick(row.seats[3].id)">
+        {{ row.seats[3].id }}
+      </button>
+    </div>
+    }
+  </div>
+</div>

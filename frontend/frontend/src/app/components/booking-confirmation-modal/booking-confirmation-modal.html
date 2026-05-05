@@ -1,0 +1,35 @@
+@if (booking) {
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="success-icon">✓</div>
+      <h2>Booking Confirmed!</h2>
+    </div>
+
+    <div class="modal-body">
+      <div class="detail-row">
+        <span class="label">Booking ID</span>
+        <span class="value mono">{{ booking.bookingId }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Travel Date</span>
+        <span class="value">{{ booking.travelDate }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Mobile Number</span>
+        <span class="value">{{ booking.mobileNumber }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Selected Seats</span>
+        <div class="seat-chips">
+          @for (seat of booking.seatNumbers; track seat) {
+          <span class="chip">{{ seat }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <button class="close-btn" (click)="onClose()">Done</button>
+  </div>
+</div>
+}

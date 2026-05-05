@@ -1,0 +1,27 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">🚌</span>
+        <div>
+          <div class="brand-name">myPaisaa</div>
+          <div class="brand-sub">Bus Conductor Portal</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a routerLink="/booking" routerLinkActive="nav-active" class="nav-link">
+          <span class="nav-icon">🎫</span>
+          Book Ticket
+        </a>
+        <a routerLink="/boarding" routerLinkActive="nav-active" class="nav-link">
+          <span class="nav-icon">📋</span>
+          Boarding List
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <router-outlet />
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="page-header">
+  <h1>Boarding List</h1>
+  <p>View the optimal boarding sequence for a given travel date</p>
+</div>
+
+<div class="filter-card">
+  <form [formGroup]="filterForm" (ngSubmit)="onSearch()" class="filter-form">
+    <div class="form-group">
+      <label>Travel Date</label>
+      <input type="date" formControlName="travelDate" />
+      @if (filterForm.get('travelDate')?.invalid && filterForm.get('travelDate')?.touched) {
+      <span class="error">Please select a travel date</span>
+      }
+    </div>
+    <button type="submit" class="search-btn" [disabled]="loading">
+      @if (loading) { Loading... } @else { Get Boarding Sequence }
+    </button>
+  </form>
+</div>
+
+@if (errorMessage) {
+<div class="alert-error">{{ errorMessage }}</div>
+}
+
+@if (searched && !loading) {
+@if (boardingList.length === 0) {
+<div class="empty-state">
+  <div class="empty-icon">🚌</div>
+  <p>No bookings found for this date</p>
+</div>
+} @else {
+<div class="table-card">
+  <div class="table-header">
+    <span>Total Passengers: {{ boardingList.length }}</span>
+  </div>
+  <table class="boarding-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Booking ID</th>
+        <th>Seats</th>
+        <th>Contact</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (entry of boardingList; track entry.bookingId) {
+      <tr>
+        <td>
+          <span class="sequence-badge">{{ entry.sequence }}</span>
+        </td>
+        <td class="mono">{{ entry.bookingId | slice:0:8 }}...</td>
+        <td>
+          <div class="seat-chips">
+            @for (seat of entry.seatNumbers; track seat) {
+            <span class="chip">{{ seat }}</span>
+            }
+          </div>
+        </td>
+        <td>
+          <button class="call-btn" (click)="callPassenger(entry.mobileNumber)">
+            📞 {{ entry.mobileNumber }}
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+}
+}

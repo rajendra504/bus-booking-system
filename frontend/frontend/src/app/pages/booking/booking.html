@@ -1,0 +1,62 @@
+<div class="page-header">
+  <h1>Book Your Seat</h1>
+  <p>Select your travel date, enter your mobile number, and pick your seats</p>
+</div>
+
+<div class="booking-layout">
+  <div class="form-card">
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Travel Date</label>
+        <input type="date" formControlName="travelDate" [min]="today" (change)="onDateChange()" />
+        @if (bookingForm.get('travelDate')?.invalid && bookingForm.get('travelDate')?.touched) {
+        <span class="error">Travel date is required</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="text" formControlName="mobileNumber" placeholder="10-digit mobile number" maxlength="10" />
+        @if (bookingForm.get('mobileNumber')?.invalid && bookingForm.get('mobileNumber')?.touched) {
+        <span class="error">Enter a valid 10-digit Indian mobile number</span>
+        }
+      </div>
+
+      @if (selectedSeats.length > 0) {
+      <div class="selected-summary">
+        <span class="summary-label">Selected:</span>
+        @for (seat of selectedSeats; track seat) {
+        <span class="seat-tag">{{ seat }}</span>
+        }
+      </div>
+      }
+
+      @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+      }
+
+      <button type="submit" class="submit-btn" [disabled]="loading || selectedSeats.length === 0">
+        @if (loading) {
+        Booking...
+        } @else {
+        Confirm Booking ({{ selectedSeats.length }} seat{{ selectedSeats.length !== 1 ? 's' : '' }})
+        }
+      </button>
+    </form>
+  </div>
+
+  <div class="seat-card">
+    <h3>Seat Map</h3>
+    <p class="seat-hint">
+      @if (!bookingForm.get('travelDate')?.value) {
+      Select a travel date to load seat availability
+      } @else {
+      Click on a seat to select it — max 6 seats per booking
+      }
+    </p>
+    <app-seat-layout [bookedSeats]="bookedSeats" [selectedSeats]="selectedSeats"
+      (seatToggled)="onSeatToggled($event)" />
+  </div>
+</div>
+
+<app-booking-confirmation-modal [booking]="confirmedBooking" (closed)="onModalClosed()" />
